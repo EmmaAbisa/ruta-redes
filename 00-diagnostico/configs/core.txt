@@ -1,6 +1,6 @@
 Building configuration...
 
-Current configuration : 2133 bytes
+Current configuration : 2245 bytes
 !
 version 12.2(37)SE1
 no service timestamps log datetime msec
@@ -99,6 +99,10 @@ interface FastEthernet0/22
 interface FastEthernet0/23
 !
 interface FastEthernet0/24
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ duplex auto
+ speed auto
 !
 interface GigabitEthernet0/1
  switchport trunk encapsulation dot1q
@@ -126,6 +130,7 @@ interface Vlan30
  ip access-group BLOQUEA-INVITADOS in
 !
 ip classless
+ip route 0.0.0.0 0.0.0.0 10.0.0.2 
 !
 ip flow-export version 9
 !
